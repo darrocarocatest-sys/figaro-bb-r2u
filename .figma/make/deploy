@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mkdir -p dist
+cp index.html dist/index.html
+[[ -f dist/index.html ]] || { echo "Expected dist/index.html" >&2; exit 1; }
+
+exec figma make deploy --build-dir dist
