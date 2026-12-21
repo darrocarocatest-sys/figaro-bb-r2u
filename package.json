@@ -1,1 +1,1 @@
-{"name":"bbfont-static","private":true,"version":"0.0.1"}
+{"name":"bbfont-static","private":true,"version":"0.0.1","scripts":{"build":"mkdir -p dist && cp index.html dist/"}}
