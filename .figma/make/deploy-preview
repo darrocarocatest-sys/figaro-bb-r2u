@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mkdir -p build
+cp index.html build/index.html
+[[ -f build/index.html ]] || { echo "Expected build/index.html" >&2; exit 1; }
+
+exec figma make deploy-preview --build-dir build
